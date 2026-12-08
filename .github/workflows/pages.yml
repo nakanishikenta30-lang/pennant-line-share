@@ -22,7 +22,7 @@ jobs:
       - run: bash build.sh
       - name: Install browser test tools
         run: |
-          npm install --no-save --ignore-scripts playwright@1.56.1
+          npm install --no-save --ignore-scripts playwright@latest
           npx playwright install --with-deps chromium
       - name: Verify PDF and image generation before publishing
         run: node smoke-test.cjs
