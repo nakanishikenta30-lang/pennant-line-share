@@ -1,0 +1,16 @@
+v0.5 テスト結果
+
+PASS Chromium実行（HTMLを直接セット、モバイル相当390×844、DOM/Canvas実行）
+  URL生成、模擬localStorage保存、不正URL拒否
+  架空順位表PNG生成、模擬navigator.shareへのPNG引き渡し
+  実PNG/JPEG/WebP読み込み、切り抜き、PNG保存・寸法検証
+  不正切り抜き拒否、リセット、画像消去、不正ファイル拒否、診断
+  未捕捉ブラウザ例外なし
+PASS Node.js模擬Service Worker：4形式の受信、Content-Type、一度だけ読み込み、旧キャッシュ削除、不正ファイル拒否
+PASS JS・bash構文
+BLOCKED npmレジストリ名前解決・ダウンロード不可。PDF.js取得とビルドは未実施。
+BLOCKED Chromiumのlocalhostナビゲーションが管理者設定（ERR_BLOCKED_BY_ADMINISTRATOR）で拒否され、実ブラウザSWは未試験。
+NOT RUN GitHub Actions、実PDF.js描画、Android PWA、LINE共有、実Googleシート、公開。
+
+smoke-test.cjs を拡張：実ブラウザでのサブパス運用、実PDF変換、PNG署名、実SW受信と削除、不正ファイル、オフラインシェル、URL保存、未捕捉例外をCIで確認する予定。今回は構文のみ検証。日本語字形や実シートの忠実な再現は手動確認が必要。
+PASS 追加実ブラウザDOM試験：URLの標準化、新PDF取得操作で旧プレビュー消去・共有無効化。
